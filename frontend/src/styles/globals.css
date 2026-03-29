@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset & Base ──────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: #020408;
+  color: #f1f5f9;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbars ──────────────────────────────────*/
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #1e3248; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #00f5ff40; }
+
+/* ── React Flow overrides ────────────────────── */
+.react-flow__renderer      { border-radius: 0 !important; }
+.react-flow__controls      { box-shadow: none !important; }
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255,255,255,0.4) !important;
+  padding: 6px !important;
+  transition: color 0.15s;
+}
+.react-flow__controls-button:hover {
+  color: #00f5ff !important;
+}
+.react-flow__controls-button svg { fill: currentColor !important; }
+.react-flow__minimap        { border-radius: 12px !important; overflow: hidden !important; }
+.react-flow__edge-path      { stroke-width: 2; }
+
+/* animated edge dots */
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 1.5s linear infinite;
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* ── Glow utilities ──────────────────────────── */
+.glow-cyan   { text-shadow: 0 0 8px #00f5ff, 0 0 20px #00f5ff80; }
+.glow-purple { text-shadow: 0 0 8px #bf00ff, 0 0 20px #bf00ff80; }
+.glow-green  { text-shadow: 0 0 8px #00ff88, 0 0 20px #00ff8880; }
+.glow-orange { text-shadow: 0 0 8px #ff6b00, 0 0 20px #ff6b0080; }
+
+/* ── Glass card ──────────────────────────────── */
+.glass {
+  background: rgba(10, 21, 32, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Grid background ─────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Neon border animation ───────────────────── */
+@keyframes border-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.neon-border-anim {
+  background: linear-gradient(270deg, #00f5ff, #bf00ff, #00ff88, #ff6b00);
+  background-size: 600% 600%;
+  animation: border-flow 6s ease infinite;
+}
+
+/* ── RTL support ─────────────────────────────── */
+[dir='rtl'] .font-mono { letter-spacing: 0; }
+
+/* ── Select styling ──────────────────────────── */
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300f5ff' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px !important;
+}
+
+/* ── Pulse animation for running nodes ────────── */
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 0 0 8px #00f5ff40; }
+  50%       { box-shadow: 0 0 20px #00f5ff80, 0 0 40px #00f5ff40; }
+}
+.animate-pulse-neon { animation: pulse-neon 1.4s ease-in-out infinite; }
